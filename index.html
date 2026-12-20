@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kerstsokken bestellen | Nova Fashion</title>
-<meta name="description" content="Eindejaarsactie voor medewerkers van Nova Fashion: bestel kerstsokken voor 10 euro per paar.">
+<title>Kerstsokkenloting 2032–2033 | Nova Fashion</title>
+<meta name="description" content="Eindejaarsactie 2032–2033 voor medewerkers van Nova Fashion: schrijf je in, doe mee aan de loting en koop kerstsokken van 10 euro voor een collega.">
 <meta name="theme-color" content="#1d3bb8">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -52,6 +52,7 @@ nav a:last-child{margin-right:-12px}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:2px solid var(--blue);border-radius:4px;background:var(--blue);color:var(--on-blue);font:600 17px/1.2 Inter,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.55;cursor:default}
 .btn.alt{background:none;color:var(--blue)}
 .btn.alt:hover{color:var(--ink)}
 
@@ -80,11 +81,6 @@ input[type=text]{width:100%;min-height:52px;padding:0 16px;border:1px solid var(
 .sizes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .sizes label:has(:checked){background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
 .sizes label:has(:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
-.step{display:inline-flex;border:1px solid var(--line);border-radius:4px}
-.step button{width:52px;height:50px;border:0;background:none;color:var(--ink);font:500 24px/1 Inter,sans-serif;cursor:pointer}
-.step button:hover:not(:disabled){background:var(--rule)}
-.step button:disabled{color:var(--line);cursor:default}
-.step output{width:52px;display:grid;place-items:center;font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
 .agree{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;cursor:pointer}
 .agree input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}
 .err{color:var(--error);font-weight:500;font-size:15px;margin-top:8px}
@@ -94,7 +90,6 @@ input[type=text]{width:100%;min-height:52px;padding:0 16px;border:1px solid var(
 .pay small{display:block;font-size:15px;color:var(--soft);margin-bottom:6px}
 
 .done{display:grid;gap:24px;justify-items:start;max-width:640px}
-.done h3{font:750 clamp(26px,3vw,34px)/1.1 Archivo,sans-serif;font-stretch:112%;margin:0;overflow-wrap:anywhere}
 .done h3:focus{outline:0}
 .done dl{width:100%;margin:0;background:var(--kraft);border-radius:6px;padding:12px 24px}
 .done dl div{display:flex;justify-content:space-between;gap:24px;padding:10px 0}
@@ -110,6 +105,32 @@ footer{border-top:1px solid var(--rule);padding:28px max(var(--pad),calc((100vw 
   .art svg{max-width:400px}
 }
 @media(max-width:480px){.pay .btn{width:100%}nav a{padding:0 8px}nav a:last-child{margin-right:-8px}}
+
+.tag{font-size:clamp(16px,1.4vw,18px);font-weight:600;color:var(--blue)}
+
+/* Stappen */
+.steps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.steps li{padding:8px 0 8px 16px;border-left:3px solid var(--rule);color:var(--soft);font-weight:500}
+.steps li.klaar{border-color:var(--blue)}
+.steps li[aria-current]{border-color:var(--blue);color:var(--ink);font-weight:600}
+.panel{display:grid;gap:24px;justify-items:start;max-width:640px}
+.panel h3,.done h3{font:750 clamp(26px,3vw,34px)/1.1 Archivo,sans-serif;font-stretch:112%;margin:0;overflow-wrap:anywhere}
+.panel h3:focus{outline:0}
+.panel p{max-width:36em}
+.lot{width:100%;background:var(--kraft);border-radius:6px;padding:40px 24px;text-align:center}
+.lot strong{display:block;font:800 clamp(34px,6vw,60px)/1.1 Archivo,sans-serif;font-stretch:118%}
+.lot span{display:block;margin-top:8px;min-height:1.6em}
+#koopform{width:100%}
+.designs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.designs label{position:relative;display:grid;gap:12px;justify-items:center;align-content:start;padding:20px 8px 16px;border:1px solid var(--line);border-radius:4px;text-align:center;font-weight:500;line-height:1.3;cursor:pointer}
+.designs label:hover{border-color:var(--ink)}
+.designs label:has(:checked){border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.designs label:has(:focus-visible){outline:3px solid var(--blue);outline-offset:5px}
+.designs input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.designs label{font-size:15px}
+.designs svg{width:min(100%,130px);height:auto}
+.blauw{--k1:#1d3bb8;--k1d:#16309a;--k2:#b07a3c}
+.groen{--k1:#1f6b45;--k1d:#185639;--k2:#c62f2b}
 
 /* De sokken hangen aan de lijn en zwaaien één keer uit bij het laden */
 @media(prefers-reduced-motion:no-preference){
@@ -128,16 +149,17 @@ footer{border-top:1px solid var(--rule);padding:28px max(var(--pad),calc((100vw 
   <a class="brand" href="#top">NOVA <span>Fashion</span></a>
   <nav aria-label="Secties">
     <a href="#regels">Regels</a>
-    <a href="#bestellen">Bestellen</a>
+    <a href="#meedoen">Meedoen</a>
   </nav>
 </header>
 
 <main id="inhoud">
   <section class="hero" id="top" aria-labelledby="t">
     <div class="txt">
-      <h1 id="t">Kerstsokken voor 10 euro</h1>
-      <p class="lead">Het jaar zit er bijna op. Als medewerker van Nova Fashion kun je meedoen aan onze eindejaarsactie en kerstsokken bestellen voor 10 euro per paar.</p>
-      <a class="btn" href="#bestellen">Bestel je sokken</a>
+      <p class="tag">Eindejaarsactie 2032–2033</p>
+      <h1 id="t">Kerstsokken voor elkaar</h1>
+      <p class="lead">Schrijf je in voor de loting. Je trekt de naam van een collega en koopt voor die collega kerstsokken van 10 euro. Iemand anders trekt jouw naam.</p>
+      <a class="btn" href="#meedoen">Schrijf je in</a>
     </div>
     <div class="art">
       <svg viewBox="0 0 580 450" role="img" aria-label="Twee gebreide kerstsokken met kerstbomen en sneeuwvlokken hangen aan een waslijn, met een prijskaartje van 10 euro.">
@@ -165,65 +187,94 @@ footer{border-top:1px solid var(--rule);padding:28px max(var(--pad),calc((100vw 
   <section class="band" id="regels" aria-labelledby="h-regels">
     <div class="side">
       <h2 id="h-regels">De regels</h2>
-      <p>Lees ze voor je bestelt. Wie bestelt, gaat akkoord.</p>
+      <p>Lees ze voor je je inschrijft. Wie zich inschrijft, gaat akkoord.</p>
     </div>
     <!-- ============ REGELS: vul hier de echte regels in ============
          Eén <li> per regel. Haal class="leeg" weg bij een ingevulde regel.
          De nummers komen vanzelf. -->
     <ol class="rules">
-      <li><span class="leeg">Regel nog in te vullen</span></li>
-      <li><span class="leeg">Regel nog in te vullen</span></li>
-      <li><span class="leeg">Regel nog in te vullen</span></li>
+      <li>Schrijf je eerst in. Zonder inschrijving doe je niet mee aan de loting.</li>
+      <li>De loting bepaalt voor welke collega je sokken koopt.</li>
+      <li>Je koopt voor die collega kerstsokken van 10 euro.</li>
+      <li><span class="leeg">Andere regels nog in te vullen</span></li>
     </ol>
   </section>
 
-  <section class="band" id="bestellen" aria-labelledby="h-bestel">
+  <section class="band" id="meedoen" aria-labelledby="h-mee">
     <div class="side">
-      <h2 id="h-bestel">Bestel je sokken</h2>
-      <p>Dit is een schoolproject. Je bestelling is niet echt: je betaalt niets en er wordt niets verstuurd of bewaard.</p>
+      <h2 id="h-mee">Doe mee</h2>
+      <ol class="steps" id="stappen">
+        <li aria-current="step">Inschrijven</li>
+        <li>Loting</li>
+        <li>Sokken kopen</li>
+      </ol>
+      <p>Dit is een schoolproject. De collega's in de loting zijn verzonnen, je betaalt niets en er wordt niets verstuurd of bewaard.</p>
     </div>
     <div>
-      <form id="form" novalidate>
+      <!-- Stap 1 -->
+      <form id="inschrijven" novalidate>
         <div>
           <label class="lbl" for="naam">Je naam</label>
           <input type="text" id="naam" autocomplete="name" maxlength="60" aria-describedby="e-naam">
           <p class="err" id="e-naam" hidden>Vul je naam in.</p>
         </div>
         <fieldset aria-describedby="e-maat">
-          <legend>Maat</legend>
+          <legend>Je eigen sokkenmaat</legend>
           <div class="sizes">
             <label><input type="radio" name="maat" value="35–38">35–38</label>
             <label><input type="radio" name="maat" value="39–42">39–42</label>
             <label><input type="radio" name="maat" value="43–46">43–46</label>
           </div>
-          <p class="err" id="e-maat" hidden>Kies een maat.</p>
+          <p class="err" id="e-maat" hidden>Kies je maat, zodat je collega de juiste sokken koopt.</p>
         </fieldset>
-        <div role="group" aria-labelledby="l-aantal">
-          <span class="lbl" id="l-aantal">Aantal paar</span>
-          <div class="step">
-            <button type="button" id="min" aria-label="Eén paar minder">−</button>
-            <output id="aantal">1</output>
-            <button type="button" id="plus" aria-label="Eén paar meer">+</button>
-          </div>
-        </div>
         <div>
           <label class="agree"><input type="checkbox" id="akkoord" aria-describedby="e-akkoord"><span>Ik heb <a href="#regels">de regels</a> gelezen en ga akkoord.</span></label>
-          <p class="err" id="e-akkoord" hidden>Ga akkoord met de regels om te bestellen.</p>
+          <p class="err" id="e-akkoord" hidden>Ga akkoord met de regels om je in te schrijven.</p>
         </div>
-        <div class="pay">
-          <div aria-live="polite"><small>Totaal</small><span class="total" id="totaal">€ 10</span></div>
-          <button class="btn" type="submit">Plaats bestelling</button>
-        </div>
+        <div><button class="btn" type="submit">Schrijf me in</button></div>
       </form>
 
+      <!-- Stap 2 -->
+      <div class="panel" id="loting" hidden>
+        <h3 id="l-kop" tabindex="-1"></h3>
+        <p id="l-uitleg">Normaal start de loting als iedereen is ingeschreven. Hier kun je meteen een naam trekken.</p>
+        <div class="lot"><strong id="l-naam">?</strong><span id="l-maat"></span></div>
+        <p id="l-status" role="status" hidden></p>
+        <button class="btn" type="button" id="trek">Trek een naam</button>
+        <button class="btn" type="button" id="verder" hidden>Koop de sokken</button>
+      </div>
+
+      <!-- Stap 3 -->
+      <div class="panel" id="koop" hidden>
+        <h3 id="b-kop" tabindex="-1"></h3>
+        <form id="koopform" novalidate>
+          <fieldset aria-describedby="e-kleur">
+            <legend>Welke sokken krijgt je collega?</legend>
+            <div class="designs">
+            <label class="rood"><input type="radio" name="kleur" value="Rood en blauw"><svg viewBox="-2 -2 276 362" aria-hidden="true"><use href="#sok"/></svg>Rood en blauw</label>
+            <label class="blauw"><input type="radio" name="kleur" value="Blauw en bruin"><svg viewBox="-2 -2 276 362" aria-hidden="true"><use href="#sok"/></svg>Blauw en bruin</label>
+            <label class="groen"><input type="radio" name="kleur" value="Groen en rood"><svg viewBox="-2 -2 276 362" aria-hidden="true"><use href="#sok"/></svg>Groen en rood</label>
+            </div>
+            <p class="err" id="e-kleur" hidden>Kies een paar sokken.</p>
+          </fieldset>
+          <div class="pay">
+            <div><small id="b-maat"></small><span class="total" id="b-prijs"></span></div>
+            <button class="btn" type="submit">Koop deze sokken</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Klaar -->
       <div class="done" id="klaar" hidden>
         <h3 id="dank" tabindex="-1"></h3>
         <dl>
-          <div><dt>Kerstsokken</dt><dd id="k-aantal"></dd></div>
+          <div><dt>Voor</dt><dd id="k-voor"></dd></div>
+          <div><dt>Sokken</dt><dd id="k-kleur"></dd></div>
           <div><dt>Maat</dt><dd id="k-maat"></dd></div>
-          <div><dt>Totaal</dt><dd id="k-totaal"></dd></div>
+          <div><dt>Prijs</dt><dd id="k-prijs"></dd></div>
         </dl>
-        <button class="btn alt" type="button" id="opnieuw">Nog een bestelling plaatsen</button>
+        <p>Verklap niet aan je collega wiens naam je hebt getrokken.</p>
+        <button class="btn alt" type="button" id="opnieuw">Nog iemand inschrijven</button>
       </div>
     </div>
   </section>
@@ -233,8 +284,14 @@ footer{border-top:1px solid var(--rule);padding:28px max(var(--pad),calc((100vw 
 
 <script>
 /* ===== Instellingen ===== */
-const PRIJS = 10;       // euro per paar
-const MAX_PAREN = 99;   // pas aan als een regel een maximum per persoon oplegt
+const PRIJS = '€ 10';
+// Verzonnen collega's die in de loting zitten
+const COLLEGAS = [
+  {naam: 'Emma', maat: '35–38'}, {naam: 'Yassin', maat: '43–46'},
+  {naam: 'Lotte', maat: '39–42'}, {naam: 'Daan', maat: '43–46'},
+  {naam: 'Fatima', maat: '35–38'}, {naam: 'Wout', maat: '39–42'},
+  {naam: 'Noor', maat: '39–42'}, {naam: 'Milan', maat: '43–46'}
+];
 
 /* ===== Sokken breien: elke letter is één steek (r = rood, b = blauw, . = crème) ===== */
 const PATROON = `
@@ -274,7 +331,7 @@ b..b..b..b..
 ............
 b..b..b..b..
 ............`.trim().split('\n');
-const KLEUR = {'.':'#f6efe2', r:'#c62f2b', b:'#1d3bb8', d:'#a82421'};
+const KLEUR = {'.':'#f6efe2', r:'var(--k1,#c62f2b)', b:'var(--k2,#1d3bb8)', d:'var(--k1d,#a82421)'};
 const paden = {};
 for (let rij = -1; rij < 41; rij++) {
   for (let kol = 0; kol < 29; kol++) {
@@ -288,28 +345,29 @@ for (let rij = -1; rij < 41; rij++) {
   }
 }
 document.getElementById('sok').innerHTML = Object.entries(paden).map(([k, d]) =>
-  `<path d="${d}" fill="${KLEUR[k]}" stroke="#17150f" stroke-opacity=".2" stroke-width=".8"/>`).join('');
+  `<path d="${d}" style="fill:${KLEUR[k]}" stroke="#17150f" stroke-opacity=".2" stroke-width=".8"/>`).join('');
 
-/* ===== Bestellen (alles blijft in de browser) ===== */
+/* ===== Inschrijven, loten, kopen (alles blijft in de browser) ===== */
 const $ = id => document.getElementById(id);
-const form = $('form');
-let aantal = 1;
-const euro = n => '€ ' + n * PRIJS;
+const gekozen = naam => document.querySelector(`[name=${naam}]:checked`);
+const PANELEN = ['inschrijven', 'loting', 'koop', 'klaar'];
+let deelnemer = '', collega = null;
 
-function toonAantal() {
-  $('aantal').textContent = aantal;
-  $('totaal').textContent = euro(aantal);
-  $('min').disabled = aantal <= 1;
-  $('plus').disabled = aantal >= MAX_PAREN;
+function toon(stap, focus) {
+  PANELEN.forEach((id, i) => $(id).hidden = i !== stap);
+  [...$('stappen').children].forEach((li, i) => {
+    li.classList.toggle('klaar', i < stap);
+    if (i === stap) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+  });
+  $('meedoen').scrollIntoView();
+  $(focus).focus({preventScroll: true});
 }
-$('min').onclick = () => { if (aantal > 1) aantal--; toonAantal(); };
-$('plus').onclick = () => { if (aantal < MAX_PAREN) aantal++; toonAantal(); };
 
-const maat = () => form.querySelector('[name=maat]:checked');
 const controles = {
   naam: () => $('naam').value.trim() !== '',
-  maat: () => !!maat(),
-  akkoord: () => $('akkoord').checked
+  maat: () => !!gekozen('maat'),
+  akkoord: () => $('akkoord').checked,
+  kleur: () => !!gekozen('kleur')
 };
 function controleer(veld) {
   const ok = controles[veld]();
@@ -317,37 +375,79 @@ function controleer(veld) {
   if ($(veld)) $(veld).setAttribute('aria-invalid', String(!ok));
   return ok;
 }
+function allesGoed(velden) {
+  const fout = velden.filter(v => !controleer(v));
+  if (fout.length) ($(fout[0]) || document.querySelector(`[name=${fout[0]}]`)).focus();
+  return !fout.length;
+}
 // Een foutmelding verdwijnt zodra het veld klopt
-form.addEventListener('input', () => {
+$('meedoen').addEventListener('input', () => {
   for (const v in controles) if (!$('e-' + v).hidden) controleer(v);
 });
 
-form.addEventListener('submit', e => {
+$('inschrijven').addEventListener('submit', e => {
   e.preventDefault();
-  const fout = Object.keys(controles).filter(v => !controleer(v));
-  if (fout.length) {
-    (fout[0] === 'maat' ? form.querySelector('[name=maat]') : $(fout[0])).focus();
-    return;
-  }
-  $('dank').textContent = `Bedankt, ${$('naam').value.trim()}. Je bestelling is geplaatst.`;
-  $('k-aantal').textContent = `${aantal} paar`;
-  $('k-maat').textContent = maat().value;
-  $('k-totaal').textContent = euro(aantal);
-  form.hidden = true;
-  $('klaar').hidden = false;
-  $('bestellen').scrollIntoView();
-  $('dank').focus({preventScroll: true});
+  if (!allesGoed(['naam', 'maat', 'akkoord'])) return;
+  deelnemer = $('naam').value.trim();
+  $('l-kop').textContent = `Je bent ingeschreven, ${deelnemer}`;
+  toon(1, 'l-kop');
+});
+
+$('trek').onclick = () => {
+  // Je kunt jezelf niet trekken
+  const voornaam = deelnemer.split(/\s+/)[0].toLowerCase();
+  const pot = COLLEGAS.filter(c => c.naam.toLowerCase() !== voornaam);
+  collega = pot[Math.floor(Math.random() * pot.length)];
+  $('trek').disabled = true;
+  let beurt = matchMedia('(prefers-reduced-motion:reduce)').matches ? 14 : 0;
+  (function draai() {
+    if (beurt < 14) {
+      $('l-naam').textContent = pot[beurt % pot.length].naam;
+      setTimeout(draai, 50 + beurt * 12);
+      beurt++;
+      return;
+    }
+    $('l-naam').textContent = collega.naam;
+    $('l-maat').textContent = `Maat ${collega.maat}`;
+    $('l-uitleg').hidden = true;
+    $('l-status').hidden = false;
+    $('l-status').textContent = `Je koopt kerstsokken voor ${collega.naam}.`;
+    $('trek').hidden = true;
+    $('verder').hidden = false;
+    $('verder').focus({preventScroll: true});
+  })();
+};
+
+$('verder').onclick = () => {
+  $('b-kop').textContent = `Kies sokken voor ${collega.naam}`;
+  $('b-maat').textContent = `Eén paar, maat ${collega.maat}`;
+  $('b-prijs').textContent = PRIJS;
+  toon(2, 'b-kop');
+};
+
+$('koopform').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!allesGoed(['kleur'])) return;
+  $('dank').textContent = `Bedankt, ${deelnemer}. De sokken voor ${collega.naam} zijn gekocht.`;
+  $('k-voor').textContent = collega.naam;
+  $('k-kleur').textContent = gekozen('kleur').value;
+  $('k-maat').textContent = collega.maat;
+  $('k-prijs').textContent = PRIJS;
+  toon(3, 'dank');
 });
 
 $('opnieuw').onclick = () => {
-  form.reset();
-  aantal = 1;
-  toonAantal();
-  $('klaar').hidden = true;
-  form.hidden = false;
-  $('naam').focus();
+  $('inschrijven').reset();
+  $('koopform').reset();
+  collega = null;
+  $('l-naam').textContent = '?';
+  $('l-maat').textContent = '';
+  $('l-uitleg').hidden = false;
+  $('l-status').hidden = true;
+  $('trek').hidden = $('trek').disabled = false;
+  $('verder').hidden = true;
+  toon(0, 'naam');
 };
-toonAantal();
 </script>
 </body>
 </html>
