@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kerstsokkenloting 2032–2033 | Nova Fashion</title>
-<meta name="description" content="Eindejaarsactie 2032–2033 voor medewerkers van Nova Fashion: schrijf je in, doe mee aan de loting en koop kerstsokken van 10 euro voor een collega.">
+<meta name="description" content="Eindejaarsactie 2032–2033 voor medewerkers van Nova Fashion: schrijf je in, doe mee aan de loting en koop kerstsokken van ongeveer 10 euro voor een collega.">
 <meta name="theme-color" content="#1d3bb8">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -69,7 +69,6 @@ nav a:last-child{margin-right:-12px}
 .rules{margin:0;padding:0;list-style:none;counter-reset:r;border-top:1px solid var(--rule)}
 .rules li{counter-increment:r;display:grid;grid-template-columns:48px 1fr;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--rule);font-size:clamp(17px,1.5vw,19px)}
 .rules li::before{content:counter(r);font-family:Archivo,sans-serif;font-stretch:118%;font-weight:800;font-size:26px;color:var(--blue)}
-.rules .leeg{color:var(--soft);font-style:italic}
 
 form{display:grid;gap:32px;max-width:640px}
 fieldset{border:0;margin:0;padding:0}
@@ -158,11 +157,11 @@ footer{border-top:1px solid var(--rule);padding:28px max(var(--pad),calc((100vw 
     <div class="txt">
       <p class="tag">Eindejaarsactie 2032–2033</p>
       <h1 id="t">Kerstsokken voor elkaar</h1>
-      <p class="lead">Schrijf je in voor de loting. Je trekt de naam van een collega en koopt voor die collega kerstsokken van 10 euro. Iemand anders trekt jouw naam.</p>
+      <p class="lead">Schrijf je in voor de loting. Je trekt de naam van een collega en koopt voor die collega kerstsokken van ongeveer 10 euro. Op het eindejaarsfeest van 23 december wisselen we ze uit.</p>
       <a class="btn" href="#meedoen">Schrijf je in</a>
     </div>
     <div class="art">
-      <svg viewBox="0 0 580 450" role="img" aria-label="Twee gebreide kerstsokken met kerstbomen en sneeuwvlokken hangen aan een waslijn, met een prijskaartje van 10 euro.">
+      <svg viewBox="0 0 580 450" role="img" aria-label="Twee gebreide kerstsokken met kerstbomen en sneeuwvlokken hangen aan een waslijn, met een kaartje met het richtbedrag van 10 euro.">
         <defs>
           <clipPath id="vorm"><path d="M0 0H130V200C130 225 145 236 170 247L225 270C285 296 278 358 225 358H70C20 358 0 325 0 280Z"/></clipPath>
           <g id="sok" clip-path="url(#vorm)"></g>
@@ -178,7 +177,7 @@ footer{border-top:1px solid var(--rule);padding:28px max(var(--pad),calc((100vw 
           <path d="M366 114L388 92H428L450 114V188H366Z" fill="#ead2ae"/>
           <circle cx="408" cy="106" r="4" fill="#1d3bb8"/>
           <text x="408" y="148" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="25" fill="#17150f">€ 10</text>
-          <text x="408" y="170" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500" font-size="12" fill="#17150f">per paar</text>
+          <text x="408" y="170" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500" font-size="12" fill="#17150f">richtbedrag</text>
         </g>
       </svg>
     </div>
@@ -189,14 +188,12 @@ footer{border-top:1px solid var(--rule);padding:28px max(var(--pad),calc((100vw 
       <h2 id="h-regels">De regels</h2>
       <p>Lees ze voor je je inschrijft. Wie zich inschrijft, gaat akkoord.</p>
     </div>
-    <!-- ============ REGELS: vul hier de echte regels in ============
-         Eén <li> per regel. Haal class="leeg" weg bij een ingevulde regel.
-         De nummers komen vanzelf. -->
+    <!-- Regels: één <li> per regel, de nummers komen vanzelf -->
     <ol class="rules">
-      <li>Schrijf je eerst in. Zonder inschrijving doe je niet mee aan de loting.</li>
-      <li>De loting bepaalt voor welke collega je sokken koopt.</li>
-      <li>Je koopt voor die collega kerstsokken van 10 euro.</li>
-      <li><span class="leeg">Andere regels nog in te vullen</span></li>
+      <li>Meedoen is vrijwillig.</li>
+      <li>De loting bepaalt voor welke collega je kerstsokken koopt.</li>
+      <li>Het richtbedrag is 10 euro.</li>
+      <li>We wisselen de sokken uit op het eindejaarsfeest van 23 december 2032. Zo sluiten we 2032 samen goed af.</li>
     </ol>
   </section>
 
@@ -271,9 +268,10 @@ footer{border-top:1px solid var(--rule);padding:28px max(var(--pad),calc((100vw 
           <div><dt>Voor</dt><dd id="k-voor"></dd></div>
           <div><dt>Sokken</dt><dd id="k-kleur"></dd></div>
           <div><dt>Maat</dt><dd id="k-maat"></dd></div>
-          <div><dt>Prijs</dt><dd id="k-prijs"></dd></div>
+          <div><dt>Richtbedrag</dt><dd id="k-prijs"></dd></div>
+          <div><dt>Uitwisseling</dt><dd>Eindejaarsfeest, 23 december 2032</dd></div>
         </dl>
-        <p>Verklap niet aan je collega wiens naam je hebt getrokken.</p>
+        <p>Breng de sokken mee naar het feest en verklap nog niet wiens naam je hebt getrokken.</p>
         <button class="btn alt" type="button" id="opnieuw">Nog iemand inschrijven</button>
       </div>
     </div>
@@ -420,7 +418,7 @@ $('trek').onclick = () => {
 
 $('verder').onclick = () => {
   $('b-kop').textContent = `Kies sokken voor ${collega.naam}`;
-  $('b-maat').textContent = `Eén paar, maat ${collega.maat}`;
+  $('b-maat').textContent = `Richtbedrag voor één paar, maat ${collega.maat}`;
   $('b-prijs').textContent = PRIJS;
   toon(2, 'b-kop');
 };
